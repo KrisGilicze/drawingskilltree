@@ -108,9 +108,4 @@ The compile logic is a pure function in `scripts/tree/compile.ts`; output types 
 
 ## Milestones
 
-1. **Setup** – Vite/React/TS, Bun, Vitest, ESLint, Pages deploy. ✅
-2. **Tree compiler** – YAML schema, validation, id lock, generated JSON, tests. ✅
-3. **Unlock logic** – pure functions + tests.
-4. **Visualization** – React Flow tree, tick off nodes, local progress (`localStorage`).
-5. **Google login + Drive sync** – GIS token client, read/write `progress.json`.
-6. **Polish** – real tree content, styling, notes per node (optional).
+See [roadmap.md](roadmap.md).

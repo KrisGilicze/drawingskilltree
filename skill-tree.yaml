@@ -135,4 +135,57 @@ branches:
           - id: figure.master.anatomy
             name: Muskulatur
 
+  - id: color
+    name: Farbe
+    description: Platzhalter – Farbtheorie und Farbwirkung.
+    requires: [light]
+    levels:
+      - id: color.fundamentals
+        name: Fundamentals
+        nodes:
+          - id: color.fundamentals.wheel
+            name: Farbkreis
+          - id: color.fundamentals.hsv
+            name: Farbton, Sättigung, Helligkeit
+      - id: color.intermediate
+        name: Mittelstufe
+        nodes:
+          - id: color.intermediate.harmony
+            name: Farbharmonien
+      - id: color.advanced
+        name: Fortgeschritten
+        nodes:
+          - id: color.advanced.temperature
+            name: Farbtemperatur
+          - id: color.advanced.local
+            name: Lokalfarbe vs. Licht
+      - id: color.master
+        name: Master
+        nodes:
+          - id: color.master.palette
+            name: Eigene Paletten
+
+  - id: composition
+    name: Komposition
+    description: Platzhalter – Bildaufbau und Blickführung.
+    requires: [perspective]
+    levels:
+      - id: composition.fundamentals
+        name: Fundamentals
+        nodes:
+          - id: composition.fundamentals.thirds
+            name: Drittelregel
+          - id: composition.fundamentals.thumbnails
+            name: Thumbnails
+      - id: composition.advanced
+        name: Fortgeschritten
+        nodes:
+          - id: composition.advanced.leading
+            name: Blickführung
+      - id: composition.master
+        name: Master
+        nodes:
+          - id: composition.master.story
+            name: Erzählende Bilder
+
 retired: []

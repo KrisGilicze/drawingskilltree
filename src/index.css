@@ -1,8 +1,282 @@
+/* Functional MVP styling. The real visual design comes later (see docs/roadmap.md). */
+
 :root {
   font-family: system-ui, sans-serif;
-  color-scheme: light dark;
+  color-scheme: dark;
+  --bg: #16181d;
+  --surface: #20232b;
+  --border: #3a3f4b;
+  --text: #e8eaf0;
+  --muted: #8a90a0;
+  --accent: #6aa7ff;
+  --done: #4cc38a;
+  color: var(--text);
+  background: var(--bg);
 }
 
-body {
+* {
+  box-sizing: border-box;
+}
+
+body,
+html,
+#root {
   margin: 0;
+  height: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b1220;
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Layout */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.progress-summary {
+  font-variant-numeric: tabular-nums;
+}
+
+.tree-area {
+  position: relative;
+  flex: 1;
+}
+
+/* React Flow overrides */
+
+.react-flow {
+  --xy-background-color: var(--bg);
+  --xy-edge-stroke: var(--border);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-color: var(--text);
+  --xy-controls-button-border-color: var(--border);
+}
+
+.react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.react-flow__edge.edge-unlocked path,
+.react-flow__edge.edge-completed path {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.react-flow__edge.edge-locked path {
+  stroke-dasharray: 4 4;
+}
+
+/* Cards (heights must match the constants in src/tree/layout.ts) */
+
+.card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.card.status-unlocked {
+  border-color: var(--accent);
+}
+
+.card.status-completed {
+  border-color: var(--done);
+}
+
+.card.status-locked {
+  opacity: 0.55;
+}
+
+.status-icon {
+  display: inline-block;
+  width: 1.4em;
+}
+
+.status-completed > .status-icon,
+.status-completed .branch-title .status-icon,
+.status-completed .level-header .status-icon {
+  color: var(--done);
+}
+
+.branch-card {
+  height: 70px;
+  padding: 10px 12px;
+}
+
+.branch-title {
+  font-weight: 700;
+}
+
+.branch-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.level-header {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+.level-name {
+  flex: 1;
+}
+
+.level-index {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 6px 6px;
+}
+
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.skill-row:hover,
+.skill-row.selected {
+  background: #2c303a;
+}
+
+.skill-row.selected {
+  outline: 1px solid var(--accent);
+}
+
+.skill-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.skill-row.status-completed .skill-check {
+  background: var(--done);
+  border-color: var(--done);
+  color: #0b1220;
+}
+
+.skill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skill-row.status-completed .skill-name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Details panel */
+
+.details-panel {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 300px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+}
+
+.details-panel h2 {
+  margin: 4px 0 8px;
+  font-size: 1.2rem;
+}
+
+.details-panel p {
+  margin: 0 0 12px;
+}
+
+.details-panel .close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+}
+
+.details-path {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.details-status {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.details-status.status-unlocked {
+  color: var(--accent);
+}
+
+.details-status.status-completed {
+  color: var(--done);
+}
+
+.details-status.status-locked {
+  color: var(--muted);
 }
