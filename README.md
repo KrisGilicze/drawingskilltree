@@ -13,3 +13,11 @@ bun run build      # production build
 ```
 
 Deployed to GitHub Pages on every push to `main`.
+
+## Editing the skill tree
+
+1. Edit [skill-tree.yaml](skill-tree.yaml).
+2. Run `bun run tree:build` (validates, updates `skill-tree.lock.json`, writes `src/generated/tree.json`).
+3. Commit `skill-tree.yaml` and `skill-tree.lock.json`.
+
+Ids are permanent. To remove a node, level or branch, add its id to `retired`.

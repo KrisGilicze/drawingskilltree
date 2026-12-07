@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "bun run tree:build && vite",
+    "build": "bun run tree:build && tsc -b && vite build",
+    "tree:build": "bun scripts/build-tree.ts",
+    "tree:check": "bun scripts/build-tree.ts --check",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",

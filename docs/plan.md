@@ -18,7 +18,7 @@ no verification.
 ```
 skill-tree.yaml ──(scripts/build-tree.ts)──▶ src/generated/tree.json ──▶ React app
                          │                                                  │
-                  tree.ids.lock (guard)                    Google Drive appDataFolder
+                  skill-tree.lock.json (guard)                    Google Drive appDataFolder
                                                                (progress.json)
 ```
 
@@ -78,12 +78,17 @@ no tabs); `.editorconfig` pins it to 2 spaces.
 ## Compiler (`scripts/build-tree.ts`)
 
 Runs automatically before `dev`/`build` and manually via `bun run tree:build`.
+`bun run tree:check` validates without writing and fails if the lock is out of date (used in CI).
+The compile logic is a pure function in `scripts/tree/compile.ts`; output types live in
+`src/tree/types.ts` and are shared with the app.
 
 1. Parse YAML, validate with `zod`.
 2. Check that all ids are unique and `requires` references exist; detect cycles.
-3. Compare against the committed `tree.ids.lock`: if a previously known id is
-   missing, fail unless it is listed under `retired`. New ids are appended to the lock.
-4. Emit `src/generated/tree.json` (normalized, with denormalized parent references).
+3. Compare against the committed `skill-tree.lock.json`: if a previously known id is
+   missing, fail unless it is listed under `retired` in `skill-tree.yaml`. Retired ids
+   can never be reused, and an id can never change its kind (branch/level/node).
+   New ids are appended to the lock.
+4. Emit `src/generated/tree.json` (normalized, with parent references). Not committed.
 
 ## Save state (`progress.json`)
 
@@ -104,7 +109,7 @@ Runs automatically before `dev`/`build` and manually via `bun run tree:build`.
 ## Milestones
 
 1. **Setup** – Vite/React/TS, Bun, Vitest, ESLint, Pages deploy. ✅
-2. **Tree compiler** – YAML schema, validation, id lock, generated JSON, tests.
+2. **Tree compiler** – YAML schema, validation, id lock, generated JSON, tests. ✅
 3. **Unlock logic** – pure functions + tests.
 4. **Visualization** – React Flow tree, tick off nodes, local progress (`localStorage`).
 5. **Google login + Drive sync** – GIS token client, read/write `progress.json`.

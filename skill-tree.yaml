@@ -1,0 +1,138 @@
+# Drawing Skill Tree – source of truth.
+#
+# After editing run `bun run tree:build` (also runs automatically with dev/build)
+# and commit both this file and skill-tree.lock.json.
+#
+# Rules:
+# - ids are permanent: lowercase, segments separated by "-", "_" or ".".
+#   Renaming = change `name`, keep `id`. Saved progress refers to ids.
+# - Removing a published id requires listing it under `retired` (it can't be reused).
+# - Levels within a branch unlock bottom-up, in the order listed here.
+# - A branch without `requires` is available from the start; otherwise all
+#   required branches must be fully completed first.
+
+version: 1
+
+branches:
+  - id: line
+    name: Linien
+    description: Sichere, saubere Linien aus Schulter und Ellbogen.
+    levels:
+      - id: line.fundamentals
+        name: Fundamentals
+        nodes:
+          - id: line.fundamentals.ghosting
+            name: Ghosting
+            description: Gerade Linien zwischen zwei Punkten mit Ghosting-Methode.
+          - id: line.fundamentals.ellipses
+            name: Ellipsen
+            description: Ellipsen in verschiedenen Winkeln und Größen.
+      - id: line.advanced
+        name: Fortgeschritten
+        nodes:
+          - id: line.advanced.curves
+            name: Kurven
+            description: Lange, gleichmäßige S- und C-Kurven.
+          - id: line.advanced.weight
+            name: Linienstärke
+            description: Linienstärke gezielt für Tiefe und Betonung einsetzen.
+      - id: line.master
+        name: Master
+        nodes:
+          - id: line.master.contour
+            name: Konturzeichnen
+            description: Ein Objekt in wenigen, selbstbewussten Linien erfassen.
+
+  - id: form
+    name: Formen & Volumen
+    description: Einfache Körper im Raum denken und zeichnen.
+    levels:
+      - id: form.fundamentals
+        name: Fundamentals
+        nodes:
+          - id: form.fundamentals.boxes
+            name: Boxen
+            description: Boxen aus verschiedenen Blickwinkeln.
+          - id: form.fundamentals.primitives
+            name: Grundkörper
+            description: Kugel, Zylinder, Kegel.
+      - id: form.advanced
+        name: Fortgeschritten
+        nodes:
+          - id: form.advanced.combine
+            name: Körper kombinieren
+            description: Komplexe Objekte aus Grundkörpern aufbauen.
+      - id: form.master
+        name: Master
+        nodes:
+          - id: form.master.organic
+            name: Organische Formen
+            description: Weiche, organische Volumen glaubhaft darstellen.
+
+  - id: perspective
+    name: Perspektive
+    requires: [line, form]
+    levels:
+      - id: perspective.fundamentals
+        name: Fundamentals
+        nodes:
+          - id: perspective.fundamentals.one-point
+            name: 1-Punkt-Perspektive
+          - id: perspective.fundamentals.two-point
+            name: 2-Punkt-Perspektive
+      - id: perspective.advanced
+        name: Fortgeschritten
+        nodes:
+          - id: perspective.advanced.three-point
+            name: 3-Punkt-Perspektive
+      - id: perspective.master
+        name: Master
+        nodes:
+          - id: perspective.master.scenes
+            name: Szenen frei konstruieren
+
+  - id: light
+    name: Licht & Schatten
+    requires: [form]
+    levels:
+      - id: light.fundamentals
+        name: Fundamentals
+        nodes:
+          - id: light.fundamentals.values
+            name: Tonwertskala
+          - id: light.fundamentals.form-shadow
+            name: Eigen- und Schlagschatten
+      - id: light.advanced
+        name: Fortgeschritten
+        nodes:
+          - id: light.advanced.reflected
+            name: Reflektiertes Licht
+      - id: light.master
+        name: Master
+        nodes:
+          - id: light.master.mood
+            name: Lichtstimmung
+
+  - id: figure
+    name: Figur & Anatomie
+    requires: [perspective, light]
+    levels:
+      - id: figure.fundamentals
+        name: Fundamentals
+        nodes:
+          - id: figure.fundamentals.gesture
+            name: Gesture Drawing
+          - id: figure.fundamentals.proportions
+            name: Proportionen
+      - id: figure.advanced
+        name: Fortgeschritten
+        nodes:
+          - id: figure.advanced.mannequin
+            name: Mannequin / Körperbau
+      - id: figure.master
+        name: Master
+        nodes:
+          - id: figure.master.anatomy
+            name: Muskulatur
+
+retired: []
